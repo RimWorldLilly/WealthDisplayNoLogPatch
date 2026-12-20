@@ -1,29 +1,34 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Lilly Wealt hDisplay No Log Patch</name>
+  <name>Lilly Wealth Display No Log Patch</name>
   <packageId>Lilly.WealthDisplayNoLogPatch</packageId>
   <author>Lilly</author>
-  <url>https://github.com/lilly1987</url>
-  <supportedVersions>
-    <li>1.6</li>
-  </supportedVersions>
+  <url>https://github.com/RimWorldLilly/WealthDisplayNoLogPatch</url>
+  <supportedVersions><li>1.6</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
-    </li>
-    <li>
-      <packageId>Tiduin.WealthDisplayContinued</packageId>
-    </li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
+    <li><packageId>Tiduin.WealthDisplayContinued</packageId><displayName>Wealth Display (Continued)</displayName></li>
   </modDependencies>
-  <loadAfter>
-    <li>Tiduin.WealthDisplayContinued</li>
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>Wealth Display (Continued)(Tiduin.WealthDisplayContinued)가 필요합니다.
+  <loadAfter><li>Tiduin.WealthDisplayContinued</li><li>brrainz.harmony</li></loadAfter>
+  <description>Wealth Display (Continued)의 setLastPawnY 처리 과정에서 반복 출력되는 일반 로그 메시지만 제거하는 Harmony 패치입니다. Wealth Display의 부(Wealth) 계산, 화면 표시, 폰 위치 계산 결과를 없애거나 대체하지 않습니다.
 
-WealthDrawer.setLastPawnY에서 출력되는 불필요한 일반 로그만 제거합니다. Wealth Display의 표시 기능 자체는 바꾸지 않습니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.5</modVersion>
+[주요 기능]
+• 대상 메서드: Wealth Display (Continued)의 WealthDrawer.setLastPawnY(float pawnY, float size)를 대상으로 합니다.
+• 로그 제거와 값 유지: 원본 메서드 호출을 건너뛰고 lastPawnY 필드에 pawnY + size 값을 직접 기록합니다. 따라서 해당 메서드에서 발생하던 Log.Message 호출은 생략하면서 마지막 Pawn 위치 값은 갱신합니다.
+• 설정 토글: 모드 옵션의 onPatch 체크박스로 패치를 켜거나 끌 수 있으며, onDebug는 진단 로그 설정입니다.
+
+[적용 범위 및 의존성]
+• 이 패치는 Wealth Display (Continued)의 특정 메서드에서 발생하는 일반 로그만 대상으로 합니다. 다른 모드나 게임 시스템의 로그를 전역적으로 차단하지 않습니다.
+• Wealth Display (Continued)(Tiduin.WealthDisplayContinued)와 Harmony가 필요합니다.
+• 원본 모드의 클래스·메서드 또는 필드 구조가 변경되면 패치가 적용되지 않을 수 있습니다.
+
+English
+A Harmony patch for **Wealth Display (Continued)** that removes the routine log output from its WealthDrawer.setLastPawnY method.
+
+The patch skips the original method and writes the same position value directly to lastPawnY (pawnY + size). It does not disable Wealth Display, change wealth calculations, or suppress logs from other mods or game systems.
+
+The **onPatch** setting enables or disables the patch; **onDebug** controls diagnostic logging. Wealth Display (Continued) (Tiduin.WealthDisplayContinued) and Harmony are required. Changes to the original mod's method or field may affect compatibility.
+
+More details &amp; source code: https://github.com/RimWorldLilly/WealthDisplayNoLogPatch#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.6</modVersion>
 </ModMetaData>

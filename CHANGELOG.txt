@@ -1,3 +1,6 @@
+v1.0.6
+- [문서] About.xml 설명을 setLastPawnY 로그 제거 방식, 값 보존, 설정 토글 및 의존성에 맞춰 한국어/영어로 상세화
+
 v1.0.5
 - [문서] About.xml의 modVersion을 누적 커밋 수 규칙에 맞춰 1.0.5로 갱신
 - [문서] About.xml 설명 보강
