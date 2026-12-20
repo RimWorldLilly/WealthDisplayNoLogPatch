@@ -22,6 +22,8 @@
     <li>Tiduin.WealthDisplayContinued</li>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.0</modVersion>
+  <description>Wealth Display (Continued)(Tiduin.WealthDisplayContinued)가 필요합니다.
+
+WealthDrawer.setLastPawnY에서 출력되는 불필요한 일반 로그만 제거합니다. Wealth Display의 표시 기능 자체는 바꾸지 않습니다.</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.5</modVersion>
 </ModMetaData>
